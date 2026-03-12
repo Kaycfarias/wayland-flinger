@@ -1,0 +1,29 @@
+[package]
+name = "wayland-flinger"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = ["gbm-support"]
+gbm-support = ["dep:gbm"]
+
+[dependencies]
+# Compositor framework
+smithay = { version = "0.7.0", default-features = false, features = ["wayland_frontend", "desktop"] }
+# Event loop (must match smithay's version)
+calloop = "0.14"
+# Compression for frame data
+lz4_flex = "0.11"
+# For mmap of DMA-BUF fds
+rustix = { version = "1", features = ["mm", "fs"] }
+# GBM for importing and mapping tiled DMA-BUFs (optional for Termux)
+gbm = { version = "0.18", optional = true }
+# DRM format types
+drm-fourcc = "2"
+# libc types (dev_t for DMA-BUF feedback)
+libc = "0.2"
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# Error handling
+anyhow = "1"
